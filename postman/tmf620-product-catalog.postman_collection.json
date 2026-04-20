@@ -1,0 +1,757 @@
+{
+  "info": {
+    "_postman_id": "3e3ec95f-00d4-4fb2-9f5b-8a11b5837d40",
+    "name": "TMF620 Product Catalog Management",
+    "description": "Postman collection for TMF620-style endpoints exposed by tmf620-product-catalog Spring Boot app.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Catalog",
+      "item": [
+        {
+          "name": "List Catalogs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/catalog",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "catalog"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Catalog",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "if (body && body.id) {",
+                  "  pm.collectionVariables.set('catalogId', body.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Consumer Mobile Catalog\",\n  \"description\": \"Retail offers\",\n  \"version\": \"1.0\",\n  \"lifecycleStatus\": \"InDesign\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/catalog",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "catalog"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Catalog By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/catalog/{{catalogId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "catalog",
+                "{{catalogId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Catalog",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Retail + SME offers\",\n  \"lifecycleStatus\": \"Active\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/catalog/{{catalogId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "catalog",
+                "{{catalogId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Category",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/category",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "category"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "if (body && body.id) {",
+                  "  pm.collectionVariables.set('categoryId', body.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"5G Plans\",\n  \"description\": \"5G plan category\",\n  \"isRoot\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/category",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "category"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Category By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/category/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "category",
+                "{{categoryId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"5G postpaid plans\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/category/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "category",
+                "{{categoryId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ProductSpecification",
+      "item": [
+        {
+          "name": "List ProductSpecifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productSpecification",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productSpecification"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create ProductSpecification",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "if (body && body.id) {",
+                  "  pm.collectionVariables.set('productSpecificationId', body.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postpaid 5G Connectivity\",\n  \"description\": \"Core connectivity product spec\",\n  \"version\": \"1.0\",\n  \"lifecycleStatus\": \"Active\",\n  \"characteristics\": [\"DataQuotaGB\", \"VoiceMinutes\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productSpecification",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productSpecification"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get ProductSpecification By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productSpecification/{{productSpecificationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productSpecification",
+                "{{productSpecificationId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch ProductSpecification",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated product specification description\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productSpecification/{{productSpecificationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productSpecification",
+                "{{productSpecificationId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ProductOffering",
+      "item": [
+        {
+          "name": "List ProductOfferings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productOffering",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productOffering"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create ProductOffering",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "if (body && body.id) {",
+                  "  pm.collectionVariables.set('productOfferingId', body.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"5G Plan 199\",\n  \"description\": \"Retail monthly plan\",\n  \"version\": \"1.0\",\n  \"lifecycleStatus\": \"Active\",\n  \"isBundle\": false,\n  \"productSpecificationId\": \"{{productSpecificationId}}\",\n  \"categoryIds\": [\"{{categoryId}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productOffering",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productOffering"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get ProductOffering By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productOffering/{{productOfferingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productOffering",
+                "{{productOfferingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch ProductOffering",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated offering description\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productOffering/{{productOfferingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productOffering",
+                "{{productOfferingId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ProductOfferingPrice",
+      "item": [
+        {
+          "name": "List ProductOfferingPrices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productOfferingPrice",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productOfferingPrice"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create ProductOfferingPrice",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "if (body && body.id) {",
+                  "  pm.collectionVariables.set('productOfferingPriceId', body.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Monthly Recurring Charge\",\n  \"description\": \"Monthly price\",\n  \"version\": \"1.0\",\n  \"lifecycleStatus\": \"Active\",\n  \"priceType\": \"recurring\",\n  \"amount\": 199,\n  \"currency\": \"INR\",\n  \"recurringChargePeriodType\": \"month\",\n  \"recurringChargePeriodLength\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productOfferingPrice",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productOfferingPrice"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get ProductOfferingPrice By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productOfferingPrice/{{productOfferingPriceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productOfferingPrice",
+                "{{productOfferingPriceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch ProductOfferingPrice",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 249\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/productOfferingPrice/{{productOfferingPriceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "productOfferingPrice",
+                "{{productOfferingPriceId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Event Hub",
+      "item": [
+        {
+          "name": "Register Listener",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "if (body && body.id) {",
+                  "  pm.collectionVariables.set('subscriptionId', body.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"callback\": \"https://example.org/tmf/listener\",\n  \"query\": \"eventType=ProductOfferingStateChangeEvent\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/hub",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "hub"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unregister Listener",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/hub?id={{subscriptionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "hub"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{subscriptionId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Listener Callback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"evt-001\",\n  \"eventType\": \"ProductOfferingStateChangeEvent\",\n  \"eventTime\": \"2026-04-20T12:00:00Z\",\n  \"event\": {\n    \"productOffering\": {\n      \"id\": \"{{productOfferingId}}\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tmf-api/productCatalogManagement/v4/listener/productCatalogManagementEvent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tmf-api",
+                "productCatalogManagement",
+                "v4",
+                "listener",
+                "productCatalogManagementEvent"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "catalogId",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "productSpecificationId",
+      "value": ""
+    },
+    {
+      "key": "productOfferingId",
+      "value": ""
+    },
+    {
+      "key": "productOfferingPriceId",
+      "value": ""
+    },
+    {
+      "key": "subscriptionId",
+      "value": ""
+    }
+  ]
+}

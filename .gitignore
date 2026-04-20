@@ -1,0 +1,20 @@
+# Maven
+/target/
+
+# IDE metadata
+.classpath
+.project
+.factorypath
+.settings/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+
+# Logs
+*.log
